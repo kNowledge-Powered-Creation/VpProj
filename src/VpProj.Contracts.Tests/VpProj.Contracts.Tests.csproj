@@ -1,0 +1,20 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <AssemblyName>VpProj.Contracts.Tests</AssemblyName>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../VpProj.Contracts/VpProj.Contracts.csproj" />
+    <ProjectReference Include="../VpProj.Edit/VpProj.Edit.csproj" />
+    <ProjectReference Include="../VpProj.Play/VpProj.Play.csproj" />
+    <ProjectReference Include="../VpProj.Hosts/VpProj.Hosts.csproj" />
+  </ItemGroup>
+
+</Project>

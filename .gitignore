@@ -1,0 +1,10 @@
+# .NET build output
+bin/
+obj/
+build-out/
+*.user
+.vs/
+
+# Python
+__pycache__/
+*.pyc

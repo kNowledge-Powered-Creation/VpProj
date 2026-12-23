@@ -1,0 +1,24 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <RootNamespace>VpProj.Opc</RootNamespace>
+    <AssemblyName>VpProj.Opc</AssemblyName>
+    <Deterministic>true</Deterministic>
+    <!-- 双平台构建隔离：每个目标框架/运行时单独目录，避免同一工程先后为 win-x64、osx-arm64 构建时
+         bin/obj 互相覆盖，导致发布时报“同一相对路径出现多个文件”而无法产出。 -->
+    <AppendTargetFrameworkToOutputPath>true</AppendTargetFrameworkToOutputPath>
+    <AppendRuntimeIdentifierToOutputPath>true</AppendRuntimeIdentifierToOutputPath>
+    <ErrorOnDuplicatePublishOutputFiles>false</ErrorOnDuplicatePublishOutputFiles>
+    <!-- 文件读写模块是库：自检入口由测试工程提供，避免发布产物里多出一套可执行文件与运行时配置。 -->
+    <OutputType>Library</OutputType>
+    <GenerateRuntimeConfigurationFiles>false</GenerateRuntimeConfigurationFiles>
+    <EnableDefaultCompileItems>true</EnableDefaultCompileItems>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+</Project>

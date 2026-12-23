@@ -1,0 +1,33 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <RootNamespace>VpProj.Ui</RootNamespace>
+    <AssemblyName>VpProj.Ui</AssemblyName>
+    <Deterministic>true</Deterministic>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <!-- 跨模块源码合并后先保证可编译；告警不阻断构建，告警清单见构建说明。 -->
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+      <!-- 源码交付包在合并后可能已带其它目标的中间产物；每个目标各自独立输出，
+         并以相同相对路径去重（同名同内容保留一份），否则发布阶段会因重复文件中止。 -->
+    <AppendTargetFrameworkToOutputPath>true</AppendTargetFrameworkToOutputPath>
+    <AppendRuntimeIdentifierToOutputPath>true</AppendRuntimeIdentifierToOutputPath>
+    <ErrorOnDuplicatePublishOutputFiles>false</ErrorOnDuplicatePublishOutputFiles>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../VpProj.Edit/VpProj.Edit.csproj" />
+    <ProjectReference Include="../VpProj.Opc/VpProj.Opc.csproj" />
+    <ProjectReference Include="../VpProj.Play/VpProj.Play.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 中文字形随界面层一起发布：文字呈现不依赖目标机是否装了指定中文字体。 -->
+    <None Include="fonts/VpProjCJK-Regular.ttf" CopyToOutputDirectory="PreserveNewest">
+      <Link>fonts/VpProjCJK-Regular.ttf</Link>
+    </None>
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,34 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <RootNamespace>VpProj.Edit</RootNamespace>
+    <AssemblyName>VpProj.Edit</AssemblyName>
+    <Deterministic>true</Deterministic>
+    <!-- 双平台构建隔离：每个目标框架/运行时单独目录，避免同一工程先后为 win-x64、osx-arm64 构建时
+         bin/obj 互相覆盖，导致发布时报“同一相对路径出现多个文件”而无法产出。 -->
+    <AppendTargetFrameworkToOutputPath>true</AppendTargetFrameworkToOutputPath>
+    <AppendRuntimeIdentifierToOutputPath>true</AppendRuntimeIdentifierToOutputPath>
+    <ErrorOnDuplicatePublishOutputFiles>false</ErrorOnDuplicatePublishOutputFiles>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <!-- 跨模块源码合并后先保证可编译；告警不阻断构建，告警清单见构建说明。 -->
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <!-- 边界约束：本工程只允许依赖 VpProj.Opc（文件读写模块）与 BCL。 -->
+    <DisableImplicitFrameworkReferences>false</DisableImplicitFrameworkReferences>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- 契约用例需构造“版本不符的放映视图”以验证启动拒绝路径；仅开放给该用例程序集。 -->
+    <InternalsVisibleTo Include="VpProj.Contracts.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../VpProj.Opc/VpProj.Opc.csproj" />
+    <!-- 共享文稿模型契约与编辑能力契约：字段清单、指令面与版本由契约工程一处定义。 -->
+    <ProjectReference Include="../VpProj.Contracts/VpProj.Contracts.csproj" />
+  </ItemGroup>
+
+</Project>

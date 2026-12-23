@@ -1,0 +1,36 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <RootNamespace>VpProj.App</RootNamespace>
+    <AssemblyName>VpProj.App</AssemblyName>
+    <Version>1.0.0</Version>
+    <FileVersion>1.0.0.0</FileVersion>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <Deterministic>true</Deterministic>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <!-- 统一编译入口：同一工程按运行目标产出 Windows 与 Linux 的可安装/可执行产物。 -->
+    <SelfContained>false</SelfContained>
+    <RollForward>LatestMinor</RollForward>
+      <!-- 源码交付包在合并后可能已带其它目标的中间产物；每个目标各自独立输出，
+         并以相同相对路径去重（同名同内容保留一份），否则发布阶段会因重复文件中止。 -->
+    <AppendTargetFrameworkToOutputPath>true</AppendTargetFrameworkToOutputPath>
+    <AppendRuntimeIdentifierToOutputPath>true</AppendRuntimeIdentifierToOutputPath>
+    <ErrorOnDuplicatePublishOutputFiles>false</ErrorOnDuplicatePublishOutputFiles>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../VpProj.Hosts/VpProj.Hosts.csproj" />
+    <ProjectReference Include="../VpProj.Ui/VpProj.Ui.csproj" />
+    <ProjectReference Include="../VpProj.Edit/VpProj.Edit.csproj" />
+    <ProjectReference Include="../VpProj.Opc/VpProj.Opc.csproj" />
+    <ProjectReference Include="../VpProj.Play/VpProj.Play.csproj" />
+    <!-- 自检程序（VpProj.Ui.Verify / VpProj.Contracts.Tests）不随产品发布：安装包里只有产品本身。
+         自检各自作为独立程序运行，见 verify.ps1 / verify.sh。 -->
+  </ItemGroup>
+
+</Project>

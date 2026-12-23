@@ -1,0 +1,16 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <RootNamespace>VpProj.Contracts</RootNamespace>
+    <AssemblyName>VpProj.Contracts</AssemblyName>
+    <Deterministic>true</Deterministic>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <!-- 本工程只含接口契约定义（字段清单、指令面、产物声明规则、验证记录），不引用任何模块实现：
+         编辑、放映、产物与验证三侧都编译同一份契约，避免各自维护一份口径。 -->
+  </PropertyGroup>
+
+</Project>
